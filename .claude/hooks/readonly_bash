@@ -8,8 +8,9 @@ require "shellwords"
 module ReadonlyBash
   GIT_COMMANDS = %w[blame cat-file diff grep log ls-files rev-list show status].freeze
   # git accepts abbreviated long options, so these are matched by their first letters.
-  # They write a file (--output) or run a program (--ext-diff, --open-files-in-pager).
-  GIT_FORBIDDEN = /\A(--ou|--ext|--op|-[a-zA-Z]*O)/
+  # They write a file (--output) or run a program (--ext-diff, --open-files-in-pager,
+  # --textconv). A textconv program can also print an encrypted file decrypted.
+  GIT_FORBIDDEN = /\A(--ou|--ext|--op|--textc|-[a-zA-Z]*O)/
 
   def self.allowed?(command)
     return false if command.match?(/["\\\n\r]/)
