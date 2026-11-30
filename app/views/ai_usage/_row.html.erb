@@ -1,0 +1,12 @@
+<tr>
+  <th scope="row" class="px-3 py-2 text-left font-medium"><%= row.feature %></th>
+  <% [ number_with_delimiter(row.calls),
+       number_with_delimiter(row.input_tokens),
+       number_with_delimiter(row.output_tokens),
+       usd_cost(row.cost_usd),
+       latency(row.average_latency_ms),
+       number_with_delimiter(row.errors),
+       number_with_delimiter(row.capped) ].each do |value| %>
+    <td class="px-3 py-2 text-right tabular-nums"><%= value %></td>
+  <% end %>
+</tr>

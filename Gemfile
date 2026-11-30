@@ -79,3 +79,6 @@ gem "roo", ">= 4.0"
 
 # Pagination
 gem "pagy", "~> 43.8"
+
+# Official Claude API SDK
+gem "anthropic", ">= 2.14"
