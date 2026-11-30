@@ -16,6 +16,9 @@ Bash is limited to one read-only command at a time (git diff, log, show, status,
 blame, rev-list, cat-file), with no pipes, redirects or double quotes. Use Read, Grep and Glob
 for everything else. If a command is blocked, do not look for a way around it.
 
+Never decrypt `config/credentials.yml.enc` or any other encrypted file. If a diff shows it as
+readable text, stop reading, report that and do not repeat any of it.
+
 ## What to review
 The diff the caller names. By default `git diff origin/main...HEAD`, or `git diff HEAD` when there
 is no remote yet. Include untracked files from `git status --porcelain`.

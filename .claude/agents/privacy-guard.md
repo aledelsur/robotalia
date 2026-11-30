@@ -20,6 +20,10 @@ Bash is limited to one read-only command at a time, with no pipes, redirects or 
 Never open `.env`, `.env.deploy`, `config/master.key` or anything under `private/`. You are checking
 what git holds, not what stays on the owner's machine.
 
+Never decrypt `config/credentials.yml.enc` or any other encrypted file: whatever you print reaches
+the model and is saved in session logs. It must appear in patches as one encrypted line. If you see
+it as readable text, stop reading, report it as a blocker and do not repeat any of it.
+
 ## Scope
 The caller names one:
 - **diff**: a range such as `origin/main...HEAD`, including the messages of its commits.
