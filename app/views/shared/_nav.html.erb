@@ -1,6 +1,7 @@
 <nav class="border-b border-gray-200 bg-white">
   <div class="container mx-auto flex items-center gap-6 px-5 py-3 text-sm">
     <%= link_to "Robotalia", root_path, class: "text-base font-bold" %>
+    <%= link_to "Claude usage", ai_usage_path, class: "text-gray-600 hover:text-gray-900" %>
     <% if Current.user.owner? %>
       <% if Rails.configuration.x.imports_enabled %>
         <%= link_to "Import report", new_account_import_path, class: "text-gray-600 hover:text-gray-900" %>

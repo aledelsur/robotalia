@@ -7,6 +7,7 @@ Rails.application.routes.draw do
     resources :trades, only: :index
   end
   resources :account_imports, path: "imports", only: %i[new create show]
+  get "ai_usage", to: "ai_usage#show"
 
   # Sidekiq's dashboard is only routable for the signed-in owner; anyone else gets a 404.
   constraints OwnerSessionConstraint.new do
