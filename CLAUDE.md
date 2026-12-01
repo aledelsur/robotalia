@@ -51,8 +51,10 @@ only enters through files the owner exports manually. Not part of the first mile
 - Commit in small steps with clear messages.
 
 ## Workflow
-- Once the repo is on GitHub, every change goes through a pull request: branch from `main`, push,
-  open the PR and merge it when the CI checks are green. Never push to `main`.
+- Once the repo is on GitHub, every change goes through a pull request: branch from `main`, push
+  and open the PR. When the CI checks are green, tell the owner it is ready for review, give its
+  link, and stop. Never merge a pull request until the owner says that one can be merged;
+  approving a plan or an earlier pull request does not count. Never push to `main`.
 - Run `/pre-push-check` before every push and pull request.
 - Trello: the board is named "Robotalia" (find it by name with the Trello MCP tools; its link stays
   out of this repo). Before starting a step, run `/create-ticket`: it finds the step's card or
