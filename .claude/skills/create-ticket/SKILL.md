@@ -46,7 +46,7 @@ the description in English with this layout:
 - <an outcome someone can check>
 - <another one>
 - Specs cover the change; RuboCop and CI are green.
-- Flow: branch → PR → CI + Claude review → merge → card to Done.
+- Flow: branch → PR → CI + Claude review → owner review and approval → merge → card to Done.
 ```
 
 Draft the criteria from the request, `CLAUDE.md`, `docs/PLAN.md` and, when it helps, the code the
