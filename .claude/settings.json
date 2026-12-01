@@ -1,8 +1,5 @@
 {
   "permissions": {
-    "ask": [
-      "Bash(gh pr merge:*)"
-    ],
     "deny": [
       "Read(./.env)",
       "Read(./.env.deploy)",
