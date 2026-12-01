@@ -1,6 +1,6 @@
 ---
 name: create-ticket
-description: Find or create the Trello card for a piece of Robotalia work, give it a Description and Acceptance criteria, move it to In progress and check it is assigned to the signed-in Trello user. Use at the start of any task, feature, fix or step, before writing code, even if Trello is not mentioned - for example "let's work on…", "start on…", "empiezo con…", "vamos con…" - and whenever the user asks to create, find or start a ticket or card.
+description: Find or create the Trello card for a piece of Robotalia work, give it a Description and Acceptance criteria, and move it to In progress. Use at the start of any task, feature, fix or step, before writing code, even if Trello is not mentioned - for example "let's work on…", "start on…", "empiezo con…", "vamos con…" - and whenever the user asks to create, find or start a ticket or card.
 argument-hint: "<what you are about to work on>"
 ---
 
@@ -63,19 +63,10 @@ Read it (`trelloReadCard`, `get`). It needs both sections, below one another as 
 
 Then move it to **In progress** (`trelloWriteCard`, `move`), unless it is already there.
 
-## 5. Check the assignee
-Every card must be assigned to the board owner, who is the signed-in Trello user. Get that user with
-`trelloReadMember`, `get_me`, then look for the same member id in `list_by_card`. The Trello MCP has
-no action that adds a member to a card; a board automation (Butler rule) does it, and can take a few
-seconds. If the user is missing, check once more, then report the card as **not assigned** and ask
-them to assign it and to check the rule: "when a card is added to the board, add the board owner to
-the card". Do not report the assignment as done without seeing it. This repo is public, so never
-write the user's name, handle or member id into a file in it.
-
-## 6. Report
-Keep it short: whether the card was found or created, the list it moved from and to, its link,
-whether the user is assigned, and the acceptance criteria. Say which criteria or sections you
-wrote, so the user can correct them.
+## 5. Report
+Keep it short: whether the card was found or created, the list it moved from and to, its link
+and the acceptance criteria. Say which criteria or sections you wrote, so the user can correct
+them.
 
 ## Rules
 - Cards follow the repo's privacy rules: no real account figures, broker details, credentials,

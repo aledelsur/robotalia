@@ -59,9 +59,9 @@ only enters through files the owner exports manually. Not part of the first mile
 - Trello: the board is named "Robotalia" (find it by name with the Trello MCP tools; its link stays
   out of this repo). Before starting a step, run `/create-ticket`: it finds the step's card or
   creates it if there is none, and moves it to In progress. Every card has a Description and
-  Acceptance criteria and is assigned to the board owner (the signed-in Trello user). When a step's pull request is opened, move its
-  card to the Review list. When the pull request is merged, move the card to Done. A commit alone
-  does not move a card. Never copy real account figures into a card.
+  Acceptance criteria. When a step's pull request is opened, move its card to the Review list.
+  When the pull request is merged, move the card to Done. A commit alone does not move a card.
+  Never copy real account figures into a card.
 
 ## Claude Code setup
 Shared configuration lives in `.claude/` (`settings.local.json` is personal and ignored).
