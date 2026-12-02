@@ -2,6 +2,9 @@
 # a message for the user, and is never retried, so that no second paid call is made.
 class ChatAnswerJob < ApplicationJob
   queue_as :default
+  # An error that is raised again after the failure is saved must not be retried: Sidekiq would run the
+  # job again, which returns at once, and Sentry would wait for a last retry that hides the error.
+  sidekiq_options retry: false
 
   UNREACHABLE = "Claude could not be reached. Try again in a few minutes."
   UNEXPECTED = "Something went wrong while answering. Try again."

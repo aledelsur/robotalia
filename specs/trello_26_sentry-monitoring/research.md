@@ -79,9 +79,9 @@ current code.
   25 retries over about three weeks.
 - **Rationale**: This is the spec's "how many retries a job has is decided in the plan". Sidekiq
   supports per-class options on Active Job classes (Sidekiq wiki, Active Job page).
-- **To confirm while implementing**: that `sidekiq_options` takes effect on these Active Job classes
-  under Sidekiq 8.1.7. A spec on the option shows it, and the quickstart shows it end to end. If it
-  does not, fall back to `Sidekiq.default_job_options` for the whole app.
+- **Confirmed while implementing**: `sidekiq_options` takes effect on these Active Job classes under
+  Sidekiq 8.1.7. The job specs read the queued payload's `"retry"` value (before the change it was
+  `true` for all three jobs), so the fallback to `Sidekiq.default_job_options` was not needed.
 
 ## 7. Notifying the owner (FR-012)
 

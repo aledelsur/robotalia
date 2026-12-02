@@ -75,15 +75,15 @@ not reported on a failed attempt; each job has the retry setting from the plan.
 
 ### Tests for User Story 2
 
-- [ ] T010 [P] [US2] Extend `spec/jobs/chat_answer_job_spec.rb` and `spec/jobs/performance_analysis_job_spec.rb` (retry is off) and `spec/jobs/import_account_report_job_spec.rb` (retry is 2): enqueue each job with Sidekiq's fake testing mode (`require "sidekiq/testing"`, queue adapter `:sidekiq` for the example) and check the queued payload's `"retry"` value. This also settles the open point in [research.md](research.md) section 6: that `sidekiq_options` takes effect on these Active Job classes under Sidekiq 8.1.7
-- [ ] T011 [US2] Add to `spec/config/sentry_spec.rb` a group on failed jobs. Read the SDK's `Sentry::Sidekiq::ErrorHandler` to see which job hash it expects, then call it directly with a failing job: with `"retry" => false` exactly one event is reported, tagged with the job's class name and the origin `job`; with `"retry" => 2` and attempts left it reports none; with the last retry it reports one (FR-002, US2 scenarios 1 to 3). Before writing it, read what the SDK's Sidekiq integration attaches to an event and which part does it (the error handler or the server middleware), and write the spec against the part that really builds the event
+- [X] T010 [P] [US2] Extend `spec/jobs/chat_answer_job_spec.rb` and `spec/jobs/performance_analysis_job_spec.rb` (retry is off) and `spec/jobs/import_account_report_job_spec.rb` (retry is 2): enqueue each job with Sidekiq's fake testing mode (`require "sidekiq/testing"`, queue adapter `:sidekiq` for the example) and check the queued payload's `"retry"` value. This also settles the open point in [research.md](research.md) section 6: that `sidekiq_options` takes effect on these Active Job classes under Sidekiq 8.1.7
+- [X] T011 [US2] Add to `spec/config/sentry_spec.rb` a group on failed jobs. Read the SDK's `Sentry::Sidekiq::ErrorHandler` to see which job hash it expects, then call it directly with a failing job: with `"retry" => false` exactly one event is reported, tagged with the job's class name and the origin `job`; with `"retry" => 2` and attempts left it reports none; with the last retry it reports one (FR-002, US2 scenarios 1 to 3). Before writing it, read what the SDK's Sidekiq integration attaches to an event and which part does it (the error handler or the server middleware), and write the spec against the part that really builds the event
 
 ### Implementation for User Story 2
 
-- [ ] T012 [P] [US2] In `app/jobs/chat_answer_job.rb` add `sidekiq_options retry: false`, so a failure is reported at once and no paid call is repeated. Fix the class comment if it no longer matches
-- [ ] T013 [P] [US2] In `app/jobs/performance_analysis_job.rb` add `sidekiq_options retry: false`, for the same reason as T012
-- [ ] T014 [P] [US2] In `app/jobs/import_account_report_job.rb` add `sidekiq_options retry: 2` (the import is idempotent by ticket, so a retry is safe)
-- [ ] T015 [US2] Run T010 and T011. If `sidekiq_options` has no effect on these Active Job classes, fall back to `Sidekiq.default_job_options` in `config/initializers/sidekiq.rb` and note the change in [research.md](research.md) section 6. Keep the retry setting visible in each job's spec
+- [X] T012 [P] [US2] In `app/jobs/chat_answer_job.rb` add `sidekiq_options retry: false`, so a failure is reported at once and no paid call is repeated. Fix the class comment if it no longer matches
+- [X] T013 [P] [US2] In `app/jobs/performance_analysis_job.rb` add `sidekiq_options retry: false`, for the same reason as T012
+- [X] T014 [P] [US2] In `app/jobs/import_account_report_job.rb` add `sidekiq_options retry: 2` (the import is idempotent by ticket, so a retry is safe)
+- [X] T015 [US2] Run T010 and T011. If `sidekiq_options` has no effect on these Active Job classes, fall back to `Sidekiq.default_job_options` in `config/initializers/sidekiq.rb` and note the change in [research.md](research.md) section 6. Keep the retry setting visible in each job's spec
 
 **Checkpoint**: A failed job is reported once, after its last retry, and a transient failure that recovers is not.
 
