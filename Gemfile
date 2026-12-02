@@ -25,6 +25,11 @@ gem "redis", ">= 4.0.1"
 gem "sidekiq", ">= 8.1"
 gem "sidekiq-cron", ">= 2.4"
 
+# Reports production errors from the web app and Sidekiq jobs to Sentry
+gem "sentry-ruby", ">= 6.0"
+gem "sentry-rails", ">= 6.0"
+gem "sentry-sidekiq", ">= 6.0"
+
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 gem "bcrypt", "~> 3.1.7"
 
