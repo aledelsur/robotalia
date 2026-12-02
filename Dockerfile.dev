@@ -6,7 +6,7 @@ FROM docker.io/library/ruby:$RUBY_VERSION-slim
 WORKDIR /rails
 
 RUN apt-get update -qq && \
-    apt-get install --no-install-recommends -y build-essential curl git libpq-dev libvips libyaml-dev pkg-config postgresql-client && \
+    apt-get install --no-install-recommends -y build-essential curl git jq libpq-dev libvips libyaml-dev pkg-config postgresql-client && \
     rm -rf /var/lib/apt/lists /var/cache/apt/archives
 
 ENV BUNDLE_PATH="/usr/local/bundle"

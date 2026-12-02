@@ -8,7 +8,8 @@ First product: an AI-powered performance dashboard for a trading account.
 
 Done: setup (Rails 8.1, PostgreSQL 16 + Redis via docker compose, Sidekiq, RSpec/WebMock/VCR,
 RuboCop/Brakeman, CI workflow, Dockerfiles), Day 1 (sign-in, models, MT5 .xlsx import,
-synthetic demo account) and Day 2 (deploy, metrics, dashboard).
+synthetic demo account), Day 2 (deploy, metrics, dashboard) and Day 3 (Claude call logging and the
+daily cap, the performance analyst and its evals, the "Ask Robotalia" chat). The Day 4 redeploy is done.
 
 Each step ends with green tests and a commit. Prefer a smaller, polished, working scope over
 unfinished features. If a day's work runs late, cut scope, not quality.
@@ -17,6 +18,8 @@ unfinished features. If a day's work runs late, cut scope, not quality.
 - Production holds only the synthetic demo account. Real reports and trades stay on the owner's machine.
 - Report imports are disabled in production.
 - Claude calls are capped per day, to limit what paid requests can cost.
+- Only users the owner creates can sign in. The app is not offered to the public, and the README does
+  not invite anyone to use it.
 
 ## Data source
 - Day 1-4: import trade history from a MetaTrader 5 account report (exported by the owner from
@@ -100,8 +103,9 @@ So that all later work goes through pull requests:
 
 ## Day 4: Ship
 1. Redeploy to the VPS.
-2. README with problem, screenshots/GIF, architecture diagram, how Claude is used, how to run
-   locally, test/CI badges.
+2. A short developer README: what it is (a private tool), the architecture diagram, how Claude is
+   used and kept in check, how to run it locally, how to run the tests. No screenshots, no live link
+   and no sign-in details.
 3. Final check: fresh `docker compose up --build`, seeds, sign in, import a sample report, dashboard,
    AI summary, chat. The local check uses the synthetic sample report.
 4. Optional, if time is left: Avo resources (free tier).
