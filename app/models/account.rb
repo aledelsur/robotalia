@@ -1,6 +1,7 @@
 class Account < ApplicationRecord
   has_many :account_imports, dependent: :destroy
   has_many :performance_analyses, dependent: :delete_all
+  has_many :chat_exchanges, dependent: :delete_all
   has_many :trades, dependent: :delete_all
   has_many :deals, dependent: :delete_all
   has_many :balance_operations, dependent: :delete_all
