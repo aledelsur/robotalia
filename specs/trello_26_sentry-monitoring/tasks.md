@@ -98,12 +98,12 @@ values appears anywhere in the serialized event.
 
 ### Tests for User Story 3
 
-- [ ] T016 [US3] In `spec/requests/error_reporting_spec.rb` add a signed-in request (use `spec/support/authentication.rb`) that carries an invented form value, query parameter and cookie, and then fails. Serialize the event with `to_hash.to_json` and check that none of those values, the user's email, or the exception's message text appears (SC-003, US3 scenarios 1, 2 and 4)
-- [ ] T017 [US3] In `spec/config/sentry_spec.rb` add a failing job whose arguments hold an invented robot name and account figure. Run it through the same path Sidekiq uses in production: the SDK's Sidekiq server middleware and error handler together (Sidekiq's testing mode with the middleware added to the server chain), not the handler alone. Check neither value appears in the serialized event while the job's class name does (US3, scenario 3). If the SDK's context can't be reproduced in a spec, say so in the commit message and rely on quickstart §3 step 5 for that one check
+- [X] T016 [US3] In `spec/requests/error_reporting_spec.rb` add a signed-in request (use `spec/support/authentication.rb`) that carries an invented form value, query parameter and cookie, and then fails. Serialize the event with `to_hash.to_json` and check that none of those values, the user's email, or the exception's message text appears (SC-003, US3 scenarios 1, 2 and 4)
+- [X] T017 [US3] In `spec/config/sentry_spec.rb` add a failing job whose arguments hold an invented robot name and account figure. Run it through the same path Sidekiq uses in production: the SDK's Sidekiq server middleware and error handler together (Sidekiq's testing mode with the middleware added to the server chain), not the handler alone. Check neither value appears in the serialized event while the job's class name does (US3, scenario 3). If the SDK's context can't be reproduced in a spec, say so in the commit message and rely on quickstart §3 step 5 for that one check
 
 ### Implementation for User Story 3
 
-- [ ] T018 [US3] Run T016 and T017. Fix `app/services/monitoring/event_scrubber.rb` for any part of the event they show that it misses, and add that case to the unit spec from T004 so it cannot return
+- [X] T018 [US3] Run T016 and T017. Fix `app/services/monitoring/event_scrubber.rb` for any part of the event they show that it misses, and add that case to the unit spec from T004 so it cannot return
 
 **Checkpoint**: The privacy promise is proved on real events.
 
@@ -118,11 +118,11 @@ nothing fails; a failing transport changes nothing.
 
 ### Tests for User Story 4
 
-- [ ] T019 [US4] In `spec/config/sentry_spec.rb` add a group that checks: with the app's normal test setup no event is built or sent (SC-005); setup with an empty `SENTRY_DSN` raises nothing and leaves reporting off (FR-010); a transport that raises on every send does not change the response of a failing page or the result of a job, apart from the original error (FR-011, SC-004)
+- [X] T019 [US4] In `spec/config/sentry_spec.rb` add a group that checks: with the app's normal test setup no event is built or sent (SC-005); setup with an empty `SENTRY_DSN` raises nothing and leaves reporting off (FR-010); a transport that raises on every send does not change the response of a failing page or the result of a job, apart from the original error (FR-011, SC-004)
 
 ### Implementation for User Story 4
 
-- [ ] T020 [US4] Run T019. Fix `config/initializers/sentry.rb` for anything it shows, until it passes. If T006 already satisfies it, say so in the commit message
+- [X] T020 [US4] Run T019. Fix `config/initializers/sentry.rb` for anything it shows, until it passes. If T006 already satisfies it, say so in the commit message
 
 **Checkpoint**: All four stories work independently.
 

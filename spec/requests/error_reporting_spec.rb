@@ -47,6 +47,43 @@ RSpec.describe "Error reporting", :sentry do
     end
   end
 
+  # Everything below is invented. None of it may leave the app, whatever the request carried.
+  describe "private data in a failing request" do
+    let(:private_values) { [ "Falcon-7", "4,812.50", "4812.50", "owner@example.test", "session-cookie-value-123", "10.20.30.40", "correct-horse-battery" ] }
+
+    def reported
+      sentry_events.sole.to_json_compatible.to_json
+    end
+
+    it "sends none of what a signed-in page request carried" do
+      sign_in create(:user, email_address: "owner@example.test")
+      cookies[:last_account] = "session-cookie-value-123"
+      fail_dashboard("Net profit was 4,812.50 for Falcon-7")
+
+      begin
+        get account_path(account, robot: "Falcon-7", balance: "4812.50"), headers: { "X-Forwarded-For" => "10.20.30.40" }
+      rescue NoMethodError
+        # Let out of the stack by the test environment.
+      end
+
+      expect(reported).not_to include(*private_values)
+      expect(sentry_events.sole).to have_attributes(user: be_empty, message: be_blank)
+    end
+
+    it "sends none of what a form carried" do
+      allow(User).to receive(:authenticate_by).and_raise(NoMethodError, "no user owner@example.test with 4,812.50")
+
+      begin
+        post session_path, params: { email_address: "owner@example.test", password: "correct-horse-battery", balance: "4812.50" }
+      rescue NoMethodError
+        # Let out of the stack by the test environment.
+      end
+
+      expect(reported).not_to include(*private_values)
+      expect(sentry_events.sole.exception.values.last.type).to eq("NoMethodError")
+    end
+  end
+
   context "when the outcome is handled on purpose" do
     it "reports nothing for a record the user may not see" do
       sign_in create(:user, :demo)
