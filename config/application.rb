@@ -46,5 +46,8 @@ module Robotalia
 
     # Uploaded reports are only read by the import job, so nothing serves them over HTTP.
     config.active_storage.draw_routes = false
+    # Only .xlsx reports are uploaded, so there are no image variants. Add the image_processing
+    # gem and remove this line if images are ever needed.
+    config.active_storage.variant_processor = :disabled
   end
 end
