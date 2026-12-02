@@ -31,11 +31,16 @@ class ChatAnswerJob < ApplicationJob
     # The conversation's page listens to its session and account, so no one else gets the update.
     def change_status(exchange, **attributes)
       exchange.update!(attributes)
+      stream = [ exchange.session, exchange.account ]
+
       Turbo::StreamsChannel.broadcast_replace_to(
-        [ exchange.session, exchange.account ],
-        target: ActionView::RecordIdentifier.dom_id(exchange),
-        partial: "chat_exchanges/exchange",
-        locals: { exchange: }
+        stream, target: ActionView::RecordIdentifier.dom_id(exchange), partial: "chat_exchanges/exchange", locals: { exchange: }
+      )
+      # Once the answer is in, the form comes back so the next question can be asked.
+      return unless exchange.finished?
+
+      Turbo::StreamsChannel.broadcast_replace_to(
+        stream, target: "chat_form", partial: "chat_exchanges/form", locals: { account: exchange.account, in_flight: false }
       )
     end
 end

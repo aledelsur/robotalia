@@ -22,9 +22,19 @@ RSpec.describe ChatAnswerJob do
     expect(exchange.reload).to be_completed
     expect(exchange).to have_attributes(answer: "Net profit was 75.0 USD.", model: "claude-sonnet-5-5", error_message: nil,
                                         tool_calls: [ { "name" => "metrics_for", "input" => {} } ])
-    expect(broadcasts.size).to eq(2)
+    expect(broadcasts.size).to eq(3)
     expect(broadcasts.first).to include("Looking at the figures")
-    expect(broadcasts.last).to include("Net profit was 75.0 USD.", "Looked at: Figures (all closed trades)")
+    expect(broadcasts.second).to include("Net profit was 75.0 USD.", "Looked at: Figures (all closed trades)")
+  end
+
+  it "brings the form back when the answer is ready, so the next question can be asked" do
+    stub_assistant { result }
+
+    described_class.perform_now(exchange)
+
+    expect(broadcasts.first).not_to include("chat_form")
+    expect(broadcasts.last).to include("chat_form", "chat_exchange[question]", "Your question", "/accounts/#{exchange.account_id}/chat")
+    expect(broadcasts.last).not_to include("You can ask the next question once")
   end
 
   it "does not tell any other conversation" do
@@ -55,7 +65,8 @@ RSpec.describe ChatAnswerJob do
       expect { described_class.perform_now(exchange) }.not_to raise_error
 
       expect(exchange.reload).to be_failed.and have_attributes(error_message: message, answer: nil)
-      expect(broadcasts.last).to include(message)
+      expect(broadcasts.second).to include(message)
+      expect(broadcasts.last).to include("chat_form", "Your question")
     end
   end
 
@@ -65,7 +76,7 @@ RSpec.describe ChatAnswerJob do
     expect { described_class.perform_now(exchange) }.to raise_error(RuntimeError, "secret detail")
 
     expect(exchange.reload).to be_failed.and have_attributes(error_message: described_class::UNEXPECTED)
-    expect(broadcasts.last).not_to include("secret detail")
+    expect(broadcasts.join).not_to include("secret detail")
   end
 
   %i[processing completed failed].each do |status|

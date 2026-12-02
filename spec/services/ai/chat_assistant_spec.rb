@@ -71,7 +71,7 @@ RSpec.describe Ai::ChatAssistant do
     body = @bodies.first
 
     expect(body["tools"].map { _1["name"] }).to eq(%w[metrics_for breakdown_by_symbol trades_between])
-    expect(body["system"]).to include("Use only numbers that a tool returned", "Symbols: EURUSD, US30.", "Robots: Atlas EURUSD.",
+    expect(body["system"]).to include("Use only numbers that a tool returned", "Write plain text, not Markdown", "do not re-open, re-check or correct them", "Symbols: EURUSD, US30.", "Robots: Atlas EURUSD.",
                                       "currency is USD", "from 2026-01-15 to 2026-02-11")
     expect(body.to_json).not_to include("Private name", "1234567")
     expect(body).not_to have_key("tool_choice")
@@ -126,13 +126,16 @@ RSpec.describe Ai::ChatAssistant do
 
   it "keeps the last three finished exchanges of the conversation in the request" do
     4.times { |n| create(:chat_exchange, :completed, account:, session:, question: "Earlier #{n}", answer: "Answer #{n}") }
+    create(:chat_exchange, :completed, account:, session:, question: "Earlier 4", answer: "Answer 4", tool_calls: [])
     create(:chat_exchange, :completed, account:, session: create(:session), question: "Someone else's", answer: "No")
     stub_replies(reply(text("Ok.")))
 
     run
 
+    used = '(Tools used for this answer: metrics_for {"from":"2026-03-01","to":"2026-03-31"}.)'
     expect(@bodies.first["messages"].map { _1["content"] }).to eq([
-      "Earlier 1", "Answer 1", "Earlier 2", "Answer 2", "Earlier 3", "Answer 3", "How did February go?"
+      "Earlier 2", "Answer 2\n#{used}", "Earlier 3", "Answer 3\n#{used}", "Earlier 4", "Answer 4\n(No tools were used for this answer.)",
+      "How did February go?"
     ])
   end
 

@@ -19,14 +19,5 @@
     <%= render partial: "exchange", collection: @exchanges, as: :exchange %>
   </section>
 
-  <% if @in_flight %>
-    <p class="text-sm text-gray-600">You can ask the next question once this one is answered.</p>
-  <% else %>
-    <%= form_with url: account_chat_path(@account), scope: :chat_exchange, class: "space-y-2" do |form| %>
-      <%= form.label :question, "Your question", class: "text-sm font-medium" %>
-      <%= form.text_area :question, rows: 2, maxlength: ChatExchange::MAX_QUESTION, required: true,
-            class: "w-full rounded-md border border-gray-300 px-3 py-2 text-sm" %>
-      <%= form.submit "Ask", class: "cursor-pointer rounded-md bg-gray-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-gray-700" %>
-    <% end %>
-  <% end %>
+  <%= render "form", account: @account, in_flight: @in_flight %>
 </div>

@@ -12,6 +12,13 @@ module Ai
 
     MAX_TRADES = 50
     DEFAULT_TRADES = 25
+    # The database keeps JSON keys in its own order, so saved arguments are shown in this one.
+    ARGUMENT_ORDER = %w[from to symbol robot limit].freeze
+
+    # Arguments in the order people read them.
+    def self.ordered(input)
+      input.to_h.sort_by { |name, _| [ ARGUMENT_ORDER.index(name) || ARGUMENT_ORDER.size, name ] }
+    end
 
     DATE = { type: "string", description: "A date as YYYY-MM-DD, the last day included" }.freeze
     RANGE = {
