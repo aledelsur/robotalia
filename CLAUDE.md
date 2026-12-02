@@ -52,9 +52,12 @@ only enters through files the owner exports manually. Not part of the first mile
 
 ## Workflow
 - Once the repo is on GitHub, every change goes through a pull request: branch from `main`, push
-  and open the PR. When the CI checks are green, tell the owner it is ready for review, give its
-  link, and stop. Never merge a pull request until the owner says that one can be merged;
-  approving a plan or an earlier pull request does not count. Never push to `main`.
+  and open the PR. Name the branch `trello_<card number>_<short-name>`: the card number is the
+  digits that start the name part of the card's link (39 in `…/c/<id>/39-…`) and the short name
+  is a few lowercase words joined by hyphens, as in `trello_39_remove-merge-prompt`. When the CI
+  checks are green, tell the owner it is ready for review, give its link, and stop. Never merge a
+  pull request until the owner says that one can be merged; approving a plan or an earlier pull
+  request does not count. Never push to `main`.
 - Run `/pre-push-check` before every push and pull request.
 - Trello: the board is named "Robotalia" (find it by name with the Trello MCP tools; its link stays
   out of this repo). Before starting a step, run `/create-ticket`: it finds the step's card or
