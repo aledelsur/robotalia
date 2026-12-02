@@ -1,0 +1,118 @@
+---
+http_interactions:
+- request:
+    method: post
+    uri: https://api.anthropic.com/v1/messages
+    body:
+      encoding: UTF-8
+      string: '{"max_tokens":8000,"system":"You are the performance analyst inside
+        Robotalia, an app that tracks trading accounts run by trading robots. You
+        receive a JSON document with figures that Robotalia calculated for one view
+        of an account: the whole account, or one date range, symbol or robot (see
+        \"view\"). Write a short analysis for the account''s owner.\n\nRules:\n- Use
+        only numbers that appear in the JSON, written exactly as they appear. Never
+        calculate, estimate or round a number yourself.\n- Do not count or compare
+        things into new numbers. Do not write \"four of six months\", \"four months
+        were positive\", \"twice as large\", \"a third of the profit\" or a total,
+        difference or ratio that is not in the JSON. Never say how many months, symbols
+        or robots have some quality; name them instead. To compare, name both figures
+        as they appear, or use words such as \"larger\" and \"smaller\".\n- Write
+        in plain words, never in field names. Say \"return\", not \"return_percent\";
+        say \"maximum drawdown\", not \"max_drawdown_percent\". Write percentages
+        with the % sign.\n- A null figure is not defined, such as a profit factor
+        when there are no losing trades. Say it is not defined; do not guess it.\n-
+        Money amounts are in the currency given. Percentages are written without the
+        % sign in the JSON.\n- Describe what the figures show and point out what deserves
+        a look. Do not predict results and do not tell the owner to buy, sell, or
+        change position sizes. This is analysis, not financial advice.\n- Use plain
+        English and short sentences. Name symbols and robots as they appear in the
+        JSON.\n- Fields: \"summary\" is 2 to 4 sentences. \"strengths\", \"risks\",
+        \"unusual_patterns\" and \"suggestions\" each hold 1 to 4 items of one sentence.
+        Suggestions are things for the owner to check or review. If nothing is unusual,
+        say so in one item.\n","output_config":{"effort":"medium","format":{"type":"json_schema","schema":{"type":"object","properties":{"summary":{"type":"string"},"strengths":{"type":"array","items":{"type":"string"}},"risks":{"type":"array","items":{"type":"string"}},"unusual_patterns":{"type":"array","items":{"type":"string"}},"suggestions":{"type":"array","items":{"type":"string"}}},"required":["summary","strengths","risks","unusual_patterns","suggestions"],"additionalProperties":false}}},"messages":[{"role":"user","content":"{\"currency\":\"USD\",\"view\":{\"from\":null,\"to\":null,\"symbol\":null,\"robot\":null},\"summary\":{\"trades\":6,\"wins\":6,\"losses\":0,\"net_profit\":\"190.5\",\"win_rate_percent\":\"100.0\",\"profit_factor\":null,\"break_even\":0,\"return_percent\":\"19.05\",\"expectancy\":\"31.75\",\"average_win\":\"31.75\",\"average_loss\":null,\"largest_win\":\"52.25\",\"largest_loss\":null,\"longest_losing_streak\":0,\"max_drawdown\":\"0.0\",\"max_drawdown_percent\":\"0.0\"},\"months\":[{\"month\":\"2026-02\",\"trades\":2,\"net_profit\":\"65.5\",\"return_percent\":\"6.55\"},{\"month\":\"2026-03\",\"trades\":4,\"net_profit\":\"125.0\",\"return_percent\":\"11.73\"}],\"symbols\":[{\"name\":\"EURUSD\",\"trades\":6,\"wins\":6,\"losses\":0,\"net_profit\":\"190.5\",\"win_rate_percent\":\"100.0\",\"profit_factor\":null}],\"robots\":[{\"name\":\"Echo
+        EURUSD\",\"trades\":6,\"wins\":6,\"losses\":0,\"net_profit\":\"190.5\",\"win_rate_percent\":\"100.0\",\"profit_factor\":null,\"sides\":[{\"side\":\"Long\",\"trades\":4,\"wins\":4,\"losses\":0,\"net_profit\":\"150.75\",\"win_rate_percent\":\"100.0\",\"profit_factor\":null},{\"side\":\"Short\",\"trades\":2,\"wins\":2,\"losses\":0,\"net_profit\":\"39.75\",\"win_rate_percent\":\"100.0\",\"profit_factor\":null}]}]}"}],"model":"claude-sonnet-5-5"}'
+    headers:
+      Accept-Encoding:
+      - gzip;q=1.0,deflate;q=0.6,identity;q=0.3
+      Accept:
+      - application/json
+      User-Agent:
+      - Anthropic::Client/Ruby 2.14.0
+      Host:
+      - api.anthropic.com
+      X-Stainless-Arch:
+      - arm64
+      X-Stainless-Lang:
+      - ruby
+      X-Stainless-Os:
+      - MacOS
+      X-Stainless-Package-Version:
+      - 2.14.0
+      X-Stainless-Runtime:
+      - ruby
+      X-Stainless-Runtime-Version:
+      - 3.4.13
+      Content-Type:
+      - application/json
+      Anthropic-Version:
+      - '2026-10-21'
+      X-Stainless-Retry-Count:
+      - '0'
+      X-Stainless-Timeout:
+      - '600.0'
+      Content-Length:
+      - '3646'
+  response:
+    status:
+      code: 200
+      message: OK
+    headers:
+      Date:
+      - Wed, 02 Dec 2026 09:14:10 GMT
+      Content-Type:
+      - application/json
+      Transfer-Encoding:
+      - chunked
+      Connection:
+      - keep-alive
+      Accept-Encoding:
+      - gzip, identity
+      Strict-Transport-Security:
+      - max-age=31536000; includeSubDomains; preload
+      Vary:
+      - Accept-Encoding
+      Content-Security-Policy:
+      - default-src 'none'; frame-ancestors 'none'
+      Server-Timing:
+      - x-originResponse;dur=4434
+      Server:
+      - cloudflare
+      Cf-Cache-Status:
+      - DYNAMIC
+      X-Robots-Tag:
+      - none
+    body:
+      encoding: ASCII-8BIT
+      string: '{"model":"claude-sonnet-5-5","id":"msg_011ChceHb7YULEETCHAbQ9MA","type":"message","role":"assistant","content":[{"type":"text","text":"{\"summary\":\"The
+        account made a net profit of 190.5 USD, a return of 19.05%, from 6 trades.
+        All 6 trades were wins, so the win rate is 100.0% and there were no losses.
+        The sample is very small, and all of it comes from one symbol, EURUSD, and
+        one robot, Echo EURUSD.\",\"strengths\":[\"Every trade closed in profit, with
+        an average win of 31.75 USD and a largest win of 52.25 USD.\",\"Maximum drawdown
+        is 0.0 USD, or 0.0%, and the longest losing streak is 0.\",\"Both months were
+        profitable: 2026-02 returned 6.55% and 2026-03 returned 11.73%.\",\"Both sides
+        were profitable: Long made 150.75 USD and Short made 39.75 USD.\"],\"risks\":[\"The
+        history is short, so a 100.0% win rate says little about how the robot behaves
+        when trades lose.\",\"All activity is in EURUSD and one robot, so there is
+        no spread across symbols or strategies.\",\"With no losing trades, the account
+        has not yet shown how large a loss or drawdown could be.\"],\"unusual_patterns\":[\"A
+        win rate of 100.0% with a profit factor that is not defined, because there
+        are no losing trades, is rare and deserves a closer look.\",\"2026-03 had
+        a larger net profit of 125.0 USD than 2026-02 at 65.5 USD, and it also had
+        more trades.\"],\"suggestions\":[\"Check that the trade history is complete
+        and that no losing trades are missing from the data.\",\"Review how the robot
+        Echo EURUSD handles stop losses and exits, since no loss has been recorded
+        yet.\",\"Review the results again once more trades have closed, especially
+        on the Short side, which has only a small number of trades.\"]}"}],"container":null,"stop_reason":"end_turn","stop_sequence":null,"stop_details":null,"usage":{"input_tokens":1486,"cache_creation_input_tokens":0,"cache_read_input_tokens":0,"cache_creation":{"ephemeral_5m_input_tokens":0,"ephemeral_1h_input_tokens":0},"output_tokens":554,"output_tokens_details":{"thinking_tokens":0},"service_tier":"standard","inference_geo":"global","speed":"standard"},"diagnostics":null}'
+  recorded_at: Wed, 02 Dec 2026 09:14:10 GMT
+recorded_with: VCR 6.4.1

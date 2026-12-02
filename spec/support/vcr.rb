@@ -9,8 +9,9 @@ VCR.configure do |config|
   config.hook_into :webmock
   config.configure_rspec_metadata!
   config.ignore_localhost = true
-  # Cassettes are only replayed. To record them again (spec/evals), run with VCR_RECORD=all and a key.
-  config.default_cassette_options = { record: ENV["VCR_RECORD"] == "all" ? :all : :none }
+  # Cassettes are only replayed. To record the analyst's again, delete spec/cassettes/analyst and run
+  # VCR_RECORD=1 bundle exec rspec spec/evals (see that spec). Each answer is recorded once, then replayed.
+  config.default_cassette_options = { record: ENV["VCR_RECORD"].present? ? :new_episodes : :none }
 
   config.filter_sensitive_data("<ANTHROPIC_API_KEY>") { ENV["ANTHROPIC_API_KEY"] }
   %w[x-api-key authorization cookie].each do |header|
@@ -20,7 +21,7 @@ VCR.configure do |config|
   end
 
   # Answers are saved in a public repo: keep what identifies the account or the request out.
-  IDENTIFYING_RESPONSE_HEADERS = %w[anthropic-organization-id request-id x-request-id cf-ray set-cookie
+  IDENTIFYING_RESPONSE_HEADERS = %w[anthropic-organization-id anthropic-workspace-id request-id x-request-id traceresponse cf-ray set-cookie
                                     anthropic-ratelimit-requests-limit anthropic-ratelimit-requests-remaining
                                     anthropic-ratelimit-requests-reset anthropic-ratelimit-tokens-limit
                                     anthropic-ratelimit-tokens-remaining anthropic-ratelimit-tokens-reset
