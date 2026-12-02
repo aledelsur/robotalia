@@ -34,7 +34,7 @@
     <% else %>
       <p class="mt-3 text-sm text-gray-600">Claude reads the figures above and writes a short summary, strengths, risks, unusual patterns and suggestions.</p>
     <% end %>
-    <%= button_to (analysis&.failed? ? "Try again" : "Analyze this view"), account_analyses_path(account), params: filter_params,
+    <%= button_to (analysis&.failed? ? "Try again" : "Generate AI analysis"), account_analyses_path(account), params: filter_params,
           class: "mt-3 cursor-pointer rounded-md bg-gray-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-gray-700" %>
   <% end %>
 </section>

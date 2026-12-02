@@ -25,7 +25,7 @@ RSpec.describe "Performance analyses" do
     it "offers the analysis, labelled as AI and not advice" do
       get account_path(account, symbol: "EURUSD")
 
-      expect(panel.text).to include("AI analysis", "Not financial advice", "Analyze this view")
+      expect(panel.text).to include("AI analysis", "Not financial advice", "Generate AI analysis")
       form = panel.at_css("form")
       expect(form["action"]).to eq(account_analyses_path(account))
       expect(form.css("input[type=hidden]").to_h { [ _1["name"], _1["value"] ] }).to include("symbol" => "EURUSD")
@@ -62,7 +62,7 @@ RSpec.describe "Performance analyses" do
       closed(account, "2026-02-12 12:00", 5)
 
       get account_path(account)
-      expect(panel.text).to include("Analyze this view")
+      expect(panel.text).to include("Generate AI analysis")
       expect { analyze }.to have_enqueued_job(PerformanceAnalysisJob).once
       expect(PerformanceAnalysis.count).to eq(2)
     end
