@@ -22,7 +22,7 @@ FactoryBot.define do
 
     trait :failed do
       status { "failed" }
-      error_message { "The daily Claude limit has been reached. Try again tomorrow." }
+      error_message { "The daily limit of Claude calls has been reached. Try again tomorrow." }
     end
   end
 end

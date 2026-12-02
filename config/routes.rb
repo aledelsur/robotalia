@@ -5,6 +5,7 @@ Rails.application.routes.draw do
   resource :session, only: %i[new create destroy]
   resources :accounts, only: %i[index show] do
     resources :trades, only: :index
+    resources :analyses, only: :create
   end
   resources :account_imports, path: "imports", only: %i[new create show]
   get "ai_usage", to: "ai_usage#show"
