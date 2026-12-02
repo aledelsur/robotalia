@@ -18,6 +18,9 @@ unfinished features. If a day's work runs late, cut scope, not quality.
 - Production holds only the synthetic demo account. Real reports and trades stay on the owner's machine.
 - Report imports are disabled in production.
 - Claude calls are capped per day, to limit what paid requests can cost.
+- Unexpected errors from the web app and from Sidekiq jobs are reported to Sentry when `SENTRY_DSN` is
+  set. Reports hold the error type and where it happened, never its message, the request, the user or
+  a job's arguments.
 - Only users the owner creates can sign in. The app is not offered to the public, and the README does
   not invite anyone to use it.
 
@@ -111,14 +114,18 @@ So that all later work goes through pull requests:
 4. Optional, if time is left: Avo resources (free tier).
 
 ## Integrations
-Items 1, 4 and Trello are part of "Before Day 3". The rest are not started and not yet assigned to
-a day. The privacy rules in CLAUDE.md apply to all of them: tokens and other secrets stay out of
+Items 1, 4 and Trello are part of "Before Day 3". Item 3 is built. The rest are not started and not
+yet assigned to a day. The privacy rules in CLAUDE.md apply to all of them: tokens and other secrets stay out of
 the repo, and no real account data goes to an outside service.
 
 1. GitHub PR workflow and Claude GitHub Actions: changes go through pull requests with CI, and
    Claude works on them through GitHub Actions.
 2. MCP servers for development: Trello, GitHub and Sentry.
-3. Sentry monitoring: error monitoring for the web app and Sidekiq jobs.
+3. Sentry monitoring: error monitoring for the web app and Sidekiq jobs. Built, with its spec in
+   `specs/trello_26_sentry-monitoring/`. It reports in production only, a scrubber removes everything
+   about an account from each report, and a job is reported after its last retry. It starts working
+   once the owner creates the Sentry project, sets `SENTRY_DSN` in `.env.deploy` and deploys; the
+   quickstart in the spec folder is the check to run then.
 4. Claude Code hooks for this project.
 5. A UI designed in Figma and implemented through the Figma MCP server.
 6. Stretch: a Robotalia MCP server.

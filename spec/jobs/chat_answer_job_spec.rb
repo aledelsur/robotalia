@@ -14,6 +14,12 @@ RSpec.describe ChatAnswerJob do
     expect(described_class.new.queue_name).to eq("default")
   end
 
+  # Sidekiq would otherwise retry a job that raises, up to 25 times. This one never repeats a paid
+  # call, so a failure is final and is reported to Sentry at once.
+  it "is not retried by Sidekiq" do
+    expect(sidekiq_payload_for(described_class, exchange)).to include("retry" => false)
+  end
+
   it "saves the answer and shows each step to this conversation" do
     stub_assistant { result }
 

@@ -14,6 +14,12 @@ RSpec.describe ImportAccountReportJob do
     expect(described_class.new.queue_name).to eq("default")
   end
 
+  # The import is idempotent by ticket, so a retry is safe. Two retries, so that a failure that stays
+  # is reported to Sentry within minutes and not after Sidekiq's default of 25 retries over weeks.
+  it "is retried twice by Sidekiq" do
+    expect(sidekiq_payload_for(described_class, import)).to include("retry" => 2)
+  end
+
   it "imports the report and broadcasts each status change" do
     described_class.perform_now(import)
 

@@ -127,6 +127,9 @@ Production secrets live in the encrypted Rails credentials, which need `config/m
 key is never committed. Report imports are switched off in production, which holds only the synthetic
 demo account.
 
+Production errors from the web app and from Sidekiq jobs are reported to Sentry when `SENTRY_DSN` is set
+in `.env.deploy`. A report holds the error type and where it happened, and nothing about an account.
+
 ## More documents
 
 - `CLAUDE.md`: the rules the project is built by, including privacy, how Claude is called, and the

@@ -46,6 +46,8 @@ env:
   secret:
     - RAILS_MASTER_KEY
     - ROBOTALIA_DATABASE_PASSWORD
+    # Where production errors are reported. Empty turns reporting off.
+    - SENTRY_DSN
 
 # Neither accessory publishes a port: only containers on Kamal's network can reach them.
 accessories:

@@ -1,5 +1,8 @@
 class ImportAccountReportJob < ApplicationJob
   queue_as :default
+  # The import is idempotent by ticket, so a retry is safe. Two retries, so that an error that stays is
+  # reported to Sentry within minutes and not after Sidekiq's default of 25 retries over weeks.
+  sidekiq_options retry: 2
 
   def perform(account_import)
     change_status(account_import, status: :processing, error_messages: [])
