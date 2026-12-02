@@ -6,6 +6,7 @@ Rails.application.routes.draw do
   resources :accounts, only: %i[index show] do
     resources :trades, only: :index
     resources :analyses, only: :create
+    resource :chat, only: %i[show create], controller: "chat_exchanges"
   end
   resources :account_imports, path: "imports", only: %i[new create show]
   get "ai_usage", to: "ai_usage#show"

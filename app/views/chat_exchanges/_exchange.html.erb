@@ -1,0 +1,20 @@
+<%# Also rendered by the job for Turbo Stream broadcasts, so it must not depend on the request. %>
+<% running = !exchange.finished? %>
+<article id="<%= dom_id(exchange) %>" class="space-y-2" data-testid="exchange"
+         <% if running %>data-controller="poll" data-poll-interval-value="8000"<% end %>>
+  <p class="ml-auto max-w-xl rounded-lg bg-gray-900 px-4 py-2 text-sm text-white" data-testid="question"><%= exchange.question %></p>
+  <div class="max-w-2xl rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm">
+    <% if running %>
+      <p class="text-gray-600" role="status">Looking at the figures… this can take up to a minute.</p>
+    <% elsif exchange.completed? %>
+      <p class="whitespace-pre-line" data-testid="answer"><%= exchange.answer %></p>
+      <% if exchange.tool_calls.any? %>
+        <p class="mt-2 text-xs text-gray-500" data-testid="tools-used">
+          Looked at: <%= safe_join(exchange.tool_calls.map { tool_summary(_1) }, "; ") %>
+        </p>
+      <% end %>
+    <% else %>
+      <p class="text-red-700" role="alert"><%= exchange.error_message %></p>
+    <% end %>
+  </div>
+</article>

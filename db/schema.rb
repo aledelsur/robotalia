@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_101500) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_103000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -96,6 +96,23 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_101500) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["account_id", "ticket"], name: "index_balance_operations_on_account_id_and_ticket", unique: true
+  end
+
+  create_table "chat_exchanges", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.bigint "session_id", null: false
+    t.text "question", null: false
+    t.text "answer"
+    t.string "status", default: "queued", null: false
+    t.string "error_message"
+    t.jsonb "tool_calls", default: [], null: false
+    t.string "model"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id"], name: "index_chat_exchanges_on_account_id"
+    t.index ["session_id", "account_id", "id"], name: "index_chat_exchanges_on_session_id_and_account_id_and_id"
+    t.index ["session_id", "account_id"], name: "index_chat_exchanges_on_one_in_flight", unique: true, where: "((status)::text = ANY ((ARRAY['queued'::character varying, 'processing'::character varying])::text[]))"
+    t.index ["session_id"], name: "index_chat_exchanges_on_session_id"
   end
 
   create_table "deals", force: :cascade do |t|
@@ -194,6 +211,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_101500) do
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "balance_operations", "accounts"
+  add_foreign_key "chat_exchanges", "accounts"
+  add_foreign_key "chat_exchanges", "sessions"
   add_foreign_key "deals", "accounts"
   add_foreign_key "performance_analyses", "accounts"
   add_foreign_key "robots", "accounts"

@@ -1,5 +1,6 @@
 class Session < ApplicationRecord
   belongs_to :user
+  has_many :chat_exchanges, dependent: :delete_all
 
   # The single definition of "who is signed in", shared by controllers,
   # route constraints, Action Cable and the admin.
