@@ -130,8 +130,8 @@ nothing fails; a failing transport changes nothing.
 
 ## Phase 7: Polish & Cross-Cutting Concerns
 
-- [ ] T021 [P] Update `docs/PLAN.md`: mark Integrations item 3 (Sentry monitoring) as done, and add the `SENTRY_DSN` setting to the Production section. Add `SENTRY_DSN` to `README.md` only if the README already lists settings
-- [ ] T022 Run the whole suite and checks: `bundle exec rspec`, `bin/rubocop` and `bin/brakeman --quiet --no-pager --exit-on-warn --exit-on-error`. All must pass with no DSN and no network
+- [X] T021 [P] Update `docs/PLAN.md`: mark Integrations item 3 (Sentry monitoring) as done, and add the `SENTRY_DSN` setting to the Production section. Add `SENTRY_DSN` to `README.md` only if the README already lists settings
+- [X] T022 Run the whole suite and checks: `bundle exec rspec`, `bin/rubocop` and `bin/brakeman --quiet --no-pager --exit-on-warn --exit-on-error`. All must pass with no DSN and no network
 - [ ] T023 Run `/pre-push-check`, which includes the `privacy-guard` read of the commits. The spec files in `specs/trello_26_sentry-monitoring/` are part of the pull request
 - [ ] T024 Owner step: create the Sentry project on the free tier, save its DSN in `.env.deploy` (git ignores it), set up the notification for a new problem, then deploy and follow section 3 of [quickstart.md](quickstart.md). Do this after the pull request is merged and the owner agrees
 - [ ] T025 Open the pull request from `trello_26_sentry-monitoring` with the Trello card's acceptance criteria, move card 26 to Review, and stop. Do not merge until the owner says so
