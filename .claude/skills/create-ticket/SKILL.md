@@ -64,9 +64,13 @@ Read it (`trelloReadCard`, `get`). It needs both sections, below one another as 
 Then move it to **In progress** (`trelloWriteCard`, `move`), unless it is already there.
 
 ## 5. Report
-Keep it short: whether the card was found or created, the list it moved from and to, its link
-and the acceptance criteria. Say which criteria or sections you wrote, so the user can correct
-them.
+Keep it short: whether the card was found or created, the list it moved from and to, its link,
+the branch name to use and the acceptance criteria. Say which criteria or sections you wrote, so
+the user can correct them.
+
+The branch is named `trello_<number>_<short-name>`. The number is the digits that start the name
+part of the card's link (39 in `https://trello.com/c/<id>/39-integration-…`) and the short name is
+a few lowercase words joined by hyphens, such as `trello_39_remove-merge-prompt`.
 
 ## Rules
 - Cards follow the repo's privacy rules: no real account figures, broker details, credentials,
@@ -78,4 +82,5 @@ them.
 If the request says "dry run", do all the reading but call no Trello tool that writes. Instead,
 write `trello_plan.md` (where the request says) with the decision, then each write you would make:
 action, card name, list it is in now, target list and the complete description. If you would ask
-the user something first, write the question and list no writes. Say what you could not verify.
+the user something first, write the question and list no writes. A card that would be created has no
+number yet, so say so instead of naming a branch. Say what you could not verify.
