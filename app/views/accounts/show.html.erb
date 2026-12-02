@@ -5,8 +5,12 @@
     <span class="rounded bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800">Synthetic demo data</span>
   <% end %>
 </div>
-<p class="mb-6 mt-1 text-gray-600">
+<p class="mt-1 text-gray-600">
   <%= @account.broker %> · <%= @account.server %> · account <%= @account.masked_login %>
+</p>
+<p class="mb-6 mt-2 text-sm">
+  <%= link_to "Ask Robotalia", account_chat_path(@account), class: "text-blue-600 underline" %>
+  <span class="text-gray-500">· ask questions about this account in plain words</span>
 </p>
 
 <% first_day, last_day = @account.trades.pick(Arel.sql("MIN(closed_at)"), Arel.sql("MAX(closed_at)"))&.map { _1&.to_date } %>
