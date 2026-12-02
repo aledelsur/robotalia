@@ -26,6 +26,8 @@ module Ai
 
       Rules:
       - Use only numbers that appear in the JSON, written exactly as they appear. Never calculate, estimate or round a number yourself.
+      - Do not count or compare things into new numbers. Do not write "four of six months", "four months were positive", "twice as large", "a third of the profit" or a total, difference or ratio that is not in the JSON. Never say how many months, symbols or robots have some quality; name them instead. To compare, name both figures as they appear, or use words such as "larger" and "smaller".
+      - Write in plain words, never in field names. Say "return", not "return_percent"; say "maximum drawdown", not "max_drawdown_percent". Write percentages with the % sign.
       - A null figure is not defined, such as a profit factor when there are no losing trades. Say it is not defined; do not guess it.
       - Money amounts are in the currency given. Percentages are written without the % sign in the JSON.
       - Describe what the figures show and point out what deserves a look. Do not predict results and do not tell the owner to buy, sell, or change position sizes. This is analysis, not financial advice.

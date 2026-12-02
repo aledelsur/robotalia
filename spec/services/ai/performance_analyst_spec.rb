@@ -53,6 +53,8 @@ RSpec.describe Ai::PerformanceAnalyst do
       body["model"] == "claude-sonnet-5-5" &&
         body["messages"] == [ { "role" => "user", "content" => JSON.generate(payload) } ] &&
         body["system"].include?("Use only numbers that appear in the JSON") &&
+        body["system"].include?("Do not count or compare things into new numbers") &&
+        body["system"].include?("never in field names") &&
         body.dig("output_config", "format", "type") == "json_schema" &&
         body.dig("output_config", "format", "schema", "required") == %w[summary strengths risks unusual_patterns suggestions] &&
         body.dig("output_config", "format", "schema", "additionalProperties") == false
