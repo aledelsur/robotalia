@@ -87,6 +87,8 @@ differ, `CLAUDE.md` wins.
 - Metric specs use small accounts with values worked out by hand.
 - Claude calls are stubbed with WebMock or VCR. Tests run without an API key, and recorded
   cassettes hold no secrets or real data.
+- A change that has a spec in `specs/` does what the spec and its tasks say, and the spec is updated
+  if the behaviour changed. A spec holds only invented data.
 - Name the missing case, not only "needs tests".
 
 ## Findings

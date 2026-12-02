@@ -70,7 +70,8 @@ the user can correct them.
 
 The branch is named `trello_<number>_<short-name>`. The number is the digits that start the name
 part of the card's link (39 in `https://trello.com/c/<id>/39-integration-…`) and the short name is
-a few lowercase words joined by hyphens, such as `trello_39_remove-merge-prompt`.
+a few lowercase words joined by hyphens, such as `trello_39_remove-merge-prompt`. If the work will
+use Spec Kit (see `CLAUDE.md`), also name its spec folder, `specs/trello_<number>_<short-name>`.
 
 ## Rules
 - Cards follow the repo's privacy rules: no real account figures, broker details, credentials,
