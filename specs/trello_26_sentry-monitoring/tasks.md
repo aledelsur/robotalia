@@ -37,10 +37,10 @@ no event may be sent before it exists, even for a story that only needs the page
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T003 Add `spec/support/sentry.rb`: a helper, built on the SDK's own `Sentry::TestHelper`, that takes the app's real Sentry setup from `config/initializers/sentry.rb`, adds a fake DSN, the test environment and the SDK's in-memory dummy transport, exposes the events that were "sent", and restores everything after each example. The specs must exercise the real initializer settings, not a copy of them
+- [X] T003 Add `spec/support/sentry.rb`: a helper, built on the SDK's own `Sentry::TestHelper`, that takes the app's real Sentry setup from `config/initializers/sentry.rb`, adds a fake DSN, the test environment and the SDK's in-memory dummy transport, exposes the events that were "sent", and restores everything after each example. The specs must exercise the real initializer settings, not a copy of them
 - [X] T004 [P] Write `spec/services/monitoring/event_scrubber_spec.rb` against [contracts/error-report.md](contracts/error-report.md) and watch it fail. Build events carrying an invented value in every "not allowed" part (exception message, top-level message, request form values and cookies, user id and email, Sidekiq job arguments, breadcrumbs, extra data, other contexts) and check none survives, while the exception type, the stack frames, the environment and the tags `origin` and `job` (worked out from the transaction name) do, and every other tag is removed. Also check: scrubbing an already scrubbed event changes nothing, and an event that makes scrubbing raise is dropped (`call` returns `nil`)
 - [X] T005 Implement `Monitoring::EventScrubber` in `app/services/monitoring/event_scrubber.rb`: one public `call(event, hint = nil)` that returns the cleaned event or `nil`, built from an allow-list so a part the SDK adds later is removed too. Make T004 pass
-- [ ] T006 Create `config/initializers/sentry.rb`: `enabled_environments = ["production"]`, the DSN from `SENTRY_DSN` (do nothing when it is empty), `send_default_pii = false`, `breadcrumbs_logger = []`, `before_send` calling `Monitoring::EventScrubber`, `excluded_exceptions` extended with `Ai::CapReached` and `Mt5Report::Parser::InvalidReport`, and `config.sidekiq.report_after_job_retries = true`. Keep configuration only; no logic. Run `bin/rubocop` on both new files
+- [X] T006 Create `config/initializers/sentry.rb`: `enabled_environments = ["production"]`, the DSN from `SENTRY_DSN` (do nothing when it is empty), `send_default_pii = false`, `breadcrumbs_logger = []`, `before_send` calling `Monitoring::EventScrubber`, `excluded_exceptions` extended with `Ai::CapReached` and `Mt5Report::Parser::InvalidReport`, and `config.sidekiq.report_after_job_retries = true`. Keep configuration only; no logic. Run `bin/rubocop` on both new files
 
 **Checkpoint**: Events can be built, scrubbed and read in specs. Nothing is sent outside production.
 
@@ -55,12 +55,12 @@ location and the environment tag, and a "not found" or a refused request produce
 
 ### Tests for User Story 1
 
-- [ ] T007 [US1] Write `spec/requests/error_reporting_spec.rb` with the helper from T003: a page whose controller action raises (stub an existing action) produces exactly one event carrying the error type, a stack trace in the app's own code and the environment tag `production` (FR-001, FR-013); the same failure twice produces two events with the same error type and top frame, which is what the service groups on (US1, scenario 2); a request to a missing record or by a signed-out visitor produces no event (US1, scenario 3). The raised error may reach the spec through the stack, so expect and rescue it
-- [ ] T008 [US1] Write `spec/config/sentry_spec.rb` with a first group on `excluded_exceptions`: `Ai::CapReached` and `Mt5Report::Parser::InvalidReport` are never reported, and a not-found error is not reported (FR-004)
+- [X] T007 [US1] Write `spec/requests/error_reporting_spec.rb` with the helper from T003: a page whose controller action raises (stub an existing action) produces exactly one event carrying the error type, a stack trace in the app's own code and the environment tag `production` (FR-001, FR-013); the same failure twice produces two events with the same error type and top frame, which is what the service groups on (US1, scenario 2); a request to a missing record or by a signed-out visitor produces no event (US1, scenario 3). The raised error may reach the spec through the stack, so expect and rescue it
+- [X] T008 [US1] Write `spec/config/sentry_spec.rb` with a first group on `excluded_exceptions`: `Ai::CapReached` and `Mt5Report::Parser::InvalidReport` are never reported, and a not-found error is not reported (FR-004)
 
 ### Implementation for User Story 1
 
-- [ ] T009 [US1] Run T007 and T008. Fix `config/initializers/sentry.rb` for anything they show, until both pass. If T006 already satisfies them, say so in the commit message instead of making a change
+- [X] T009 [US1] Run T007 and T008. Fix `config/initializers/sentry.rb` for anything they show, until both pass. If T006 already satisfies them, say so in the commit message instead of making a change
 
 **Checkpoint**: A failing page is reported once, privately, and expected outcomes are not. This alone is a shippable MVP.
 
