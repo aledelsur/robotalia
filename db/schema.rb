@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_30_095652) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_02_101500) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -120,6 +120,22 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_095652) do
     t.index ["account_id", "ticket"], name: "index_deals_on_account_id_and_ticket", unique: true
   end
 
+  create_table "performance_analyses", force: :cascade do |t|
+    t.bigint "account_id", null: false
+    t.string "status", default: "queued", null: false
+    t.jsonb "input", null: false
+    t.string "input_digest", null: false
+    t.jsonb "filter_params", default: {}, null: false
+    t.jsonb "result"
+    t.string "model"
+    t.string "error_message"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["account_id", "input_digest", "created_at"], name: "idx_on_account_id_input_digest_created_at_c04cda5c2a"
+    t.index ["account_id", "input_digest"], name: "index_performance_analyses_on_active_digest", unique: true, where: "((status)::text <> 'failed'::text)"
+    t.index ["account_id"], name: "index_performance_analyses_on_account_id"
+  end
+
   create_table "robots", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.string "key", null: false
@@ -179,6 +195,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_30_095652) do
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "balance_operations", "accounts"
   add_foreign_key "deals", "accounts"
+  add_foreign_key "performance_analyses", "accounts"
   add_foreign_key "robots", "accounts"
   add_foreign_key "sessions", "users"
   add_foreign_key "trades", "accounts"
