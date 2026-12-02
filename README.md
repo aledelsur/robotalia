@@ -96,7 +96,8 @@ docker compose exec web bin/rails db:seed
 ```
 
 Open http://localhost:3000 and sign in with `OWNER_EMAIL` and `OWNER_PASSWORD` from `.env`. To import a
-report, use "Import report". A synthetic sample is in `spec/fixtures/files/mt5_report_sample.xlsx`.
+report, use "Import report". A synthetic sample is in `spec/fixtures/files/mt5_report_sample.xlsx`; it has
+one deliberately invalid row, so the import reports one row error.
 
 Change `WEB_PORT`, `POSTGRES_PORT` and `REDIS_PORT` in `.env` if something else uses those ports.
 
