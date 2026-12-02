@@ -10,7 +10,8 @@ questions about the account in plain language.
 
 First milestone: a deployed demo within 4 days. Prefer a smaller, polished scope over unfinished features.
 
-It is a portfolio project: code quality, tests and a clear README matter as much as features.
+It is a private tool: only users the owner creates can sign in, and nobody else is invited to use it. Code
+quality and tests matter as much as features. The README is a short note for developers, not for users.
 The full roadmap is in `docs/PLAN.md`. Read it before starting a new phase.
 
 ## Stack

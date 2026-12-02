@@ -3,8 +3,8 @@ shared:
   models:
     analysis: claude-sonnet-5-5
     extraction: claude-haiku-5-5
-  # Claude calls allowed per day (UTC) for the whole app. The demo login is public, so this
-  # is what protects the API budget.
+  # Claude calls allowed per day (UTC) for the whole app. The demo login can be shared with
+  # more than one person, so this is what protects the API budget.
   daily_call_cap: <%= ENV.fetch("AI_DAILY_CALL_CAP", 50) %>
   # USD per million tokens (Anthropic API, checked 2026-11-30). cache_write is the 5-minute
   # cache. A model's long_prompt prices replace the others above above_tokens.

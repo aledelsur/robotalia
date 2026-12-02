@@ -9,6 +9,6 @@ if User.owners.none?
   end
 end
 
-# The synthetic account shown in the public demo.
+# The synthetic account the read-only demo user sees.
 demo = Demo::AccountGenerator.new.call
 puts "Demo account ready: #{demo.trades.count} synthetic trades."

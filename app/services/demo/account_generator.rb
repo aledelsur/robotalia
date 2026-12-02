@@ -1,5 +1,5 @@
 module Demo
-  # Builds the synthetic demo account, the only account the public demo shows.
+  # Builds the synthetic demo account, the only account the demo user can see.
   # Everything is invented and fully determined by the seed. It produces the same value
   # objects as the MT5 parser, so demo data is stored exactly like imported data.
   class AccountGenerator

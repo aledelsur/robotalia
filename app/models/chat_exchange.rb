@@ -1,5 +1,5 @@
 # One question to "Ask Robotalia" and Claude's answer. A conversation is the signed-in session
-# plus the account, so visitors who share the demo login never see each other's questions, and
+# plus the account, so people who share the demo login never see each other's questions, and
 # signing out deletes it.
 class ChatExchange < ApplicationRecord
   MAX_QUESTION = 500
