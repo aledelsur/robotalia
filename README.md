@@ -133,5 +133,6 @@ demo account.
   pull request workflow.
 - `docs/PLAN.md`: the roadmap and what is done.
 - `.claude/`: the shared Claude Code setup (hooks, skills and review agents).
+- `specs/` and `.specify/`: feature specs and the Spec Kit setup for spec-driven development.
 
 This repository is public. It holds no real account data, credentials or strategy code.

@@ -67,6 +67,26 @@ only enters through files the owner exports manually. Not part of the first mile
   When the pull request is merged, move the card to Done. A commit alone does not move a card.
   Never copy real account figures into a card.
 
+## Spec-driven development (Spec Kit)
+For a new feature, or a change big enough to need design, write the spec, plan and tasks before the
+code. Small fixes and wording changes skip it. Spec Kit (`specify` 1.4.5) lives in `.specify/` and
+`.claude/skills/speckit-*`. Its commands are started only by the owner: Claude never starts a spec on
+its own.
+- Run `/create-ticket` first. Then, in this order: `/speckit-specify`, `/speckit-clarify` if
+  anything is vague, `/speckit-plan`, `/speckit-tasks`, `/speckit-analyze`, then `/speckit-implement`.
+- Start the specify step with `SPECIFY_FEATURE_DIRECTORY=specs/trello_<card number>_<short-name>`
+  before the description, so the spec folder matches the card and the branch. Spec Kit creates no
+  Git branches (its git extension is not installed): the branch is still named as above.
+- Specs, plans and tasks are committed in the pull request that implements them, hold only invented
+  data, and are read by `privacy-guard` like any other file.
+- `.specify/memory/constitution.md` lists the principles a plan must meet. `CLAUDE.md` wins where
+  they differ. Amend the constitution with `/speckit-constitution`, in a pull request.
+- The Trello card keeps its short description and acceptance criteria and names the spec folder. The
+  spec holds the detail.
+- Do not edit the files Spec Kit manages (`.specify/scripts`, `.specify/templates`,
+  `.claude/skills/speckit-*`): an upgrade replaces them. Upgrade with `specify self upgrade` and
+  `specify integration upgrade claude`, in a pull request of their own, and review the diff.
+
 ## Claude Code setup
 Shared configuration lives in `.claude/` (`settings.local.json` is personal and ignored).
 - Hooks: RuboCop reports on every Ruby file Claude edits. Before a commit,
