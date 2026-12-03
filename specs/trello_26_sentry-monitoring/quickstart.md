@@ -33,9 +33,11 @@ a notification set for new problems, and the deploy key loaded in the shell's SS
 
 1. Deploy with `bin/kamal deploy`.
 2. Page failure: run a one-off error in the web container, for example
-   `bin/kamal app exec --reuse 'bin/rails runner "Sentry.capture_exception(RuntimeError.new(%q(invented value 123)))"'`,
-   or add and remove a temporary route that raises. Expected: a new problem in Sentry within 5
-   minutes, and the email from Sentry arrives (SC-001, FR-012).
+   `bin/kamal app exec --reuse --roles=web 'bin/rails runner "Sentry.capture_exception(RuntimeError.new(%q(invented value 123))); Sentry.close"'`,
+   or add and remove a temporary route that raises. Without `--roles=web` the command runs in the
+   job container too and sends two events; without `Sentry.close` the runner can exit before the
+   event is sent. Expected: a new problem in Sentry within 5 minutes, and the email from Sentry
+   arrives (SC-001, FR-012).
 3. Job failure: enqueue a temporary job that raises. Expected: one problem naming the job, after its
    last retry, within 5 minutes of that (SC-002).
 4. Grouping: trigger the same deliberate failure three times. Expected: one problem in Sentry with
