@@ -123,9 +123,8 @@ the repo, and no real account data goes to an outside service.
 2. MCP servers for development: Trello, GitHub and Sentry.
 3. Sentry monitoring: error monitoring for the web app and Sidekiq jobs. Built, with its spec in
    `specs/trello_26_sentry-monitoring/`. It reports in production only, a scrubber removes everything
-   about an account from each report, and a job is reported after its last retry. It starts working
-   once the owner creates the Sentry project, sets `SENTRY_DSN` in `.env.deploy` and deploys; the
-   quickstart in the spec folder is the check to run then.
+   about an account from each report, and a job is reported after its last retry. Live in production
+   since 2026-12-03; the quickstart in the spec folder is the check to repeat after a change.
 4. Claude Code hooks for this project.
 5. A UI designed in Figma and implemented through the Figma MCP server.
 6. Stretch: a Robotalia MCP server.
