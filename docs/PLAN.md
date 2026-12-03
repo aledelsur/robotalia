@@ -120,7 +120,8 @@ the repo, and no real account data goes to an outside service.
 
 1. GitHub PR workflow and Claude GitHub Actions: changes go through pull requests with CI, and
    Claude works on them through GitHub Actions.
-2. MCP servers for development: Trello, GitHub and Sentry.
+2. MCP servers for development: Trello and Sentry (`.mcp.json`, card 31). GitHub is covered by the
+   `gh` CLI.
 3. Sentry monitoring: error monitoring for the web app and Sidekiq jobs. Built, with its spec in
    `specs/trello_26_sentry-monitoring/`. It reports in production only, a scrubber removes everything
    about an account from each report, and a job is reported after its last retry. Live in production
